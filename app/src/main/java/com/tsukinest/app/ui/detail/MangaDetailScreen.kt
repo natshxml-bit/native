@@ -34,6 +34,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import coil.compose.AsyncImage
+import com.tsukinest.app.data.local.RecentReadsStore
 import com.tsukinest.app.data.model.ChapterEntry
 
 @Composable
@@ -137,7 +138,15 @@ fun MangaDetailScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { onChapterClick(chapter.id) }
+                                .clickable {
+                                    RecentReadsStore.record(
+                                        slug = slug,
+                                        title = d.title,
+                                        thumb = d.thumb,
+                                        chapter = chapter.title
+                                    )
+                                    onChapterClick(chapter.id)
+                                }
                                 .padding(horizontal = 16.dp, vertical = 12.dp),
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {

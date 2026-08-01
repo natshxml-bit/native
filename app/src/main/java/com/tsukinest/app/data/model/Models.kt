@@ -63,7 +63,9 @@ data class MangaItem(
     val latestChapter: String,
     val rating: String,
     val synopsis: String,
-    val genres: List<String>
+    val genres: List<String>,
+    val isHot: Boolean = false,
+    val isNew: Boolean = false
 )
 
 fun RawMangaItem.toMangaItem(): MangaItem {
@@ -98,7 +100,9 @@ fun RawMangaItem.toMangaItem(): MangaItem {
         latestChapter = formattedChapter,
         rating = formattedRating,
         synopsis = synopsis ?: description ?: "",
-        genres = genreList
+        genres = genreList,
+        isHot = is_hot ?: false,
+        isNew = is_new ?: false
     )
 }
 
