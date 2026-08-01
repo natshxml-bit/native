@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -36,8 +35,8 @@ import com.tsukinest.app.data.model.MangaItem
 private val PillBg = Color.Black.copy(alpha = 0.7f)
 private val ScrimBrush = Brush.verticalGradient(
     colors = listOf(Color.Black.copy(alpha = 0.6f), Color.Transparent),
-    start = Offset(0f, Float.POSITIVE_INFINITY),
-    end = Offset(0f, 0f)
+    startY = Float.POSITIVE_INFINITY,
+    endY = 0f
 )
 
 @Composable
